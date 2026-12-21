@@ -43,14 +43,14 @@
     header p { opacity: 0.92; max-width: 720px; margin: 0 auto; font-size: 0.98rem; }
 
     .container {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 1.75rem auto;
       padding: 0 1.25rem;
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
+      grid-template-columns: 1.22fr 0.78fr;
       gap: 1.75rem;
     }
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .container { grid-template-columns: 1fr; }
     }
     .card {
@@ -62,24 +62,41 @@
     }
     h2 {
       color: var(--primary);
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       margin-bottom: 1rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--border);
     }
-    h3 { font-size: 1.02rem; color: var(--teal); margin: 1rem 0 0.4rem; }
+    h3 { font-size: 1.03rem; color: var(--teal); margin: 1.15rem 0 0.45rem; }
     p { margin-bottom: 0.85rem; }
     ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-    li { margin-bottom: 0.35rem; }
+    li { margin-bottom: 0.4rem; }
+
+    .finding-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin: 1rem 0;
+    }
+    @media (max-width: 600px) { .finding-grid { grid-template-columns: 1fr; } }
+    .finding-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--teal);
+      padding: 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .finding-item strong { color: var(--primary); display: block; margin-bottom: 0.25rem; }
 
     table {
       width: 100%;
       border-collapse: collapse;
       margin: 1rem 0;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
     th, td {
-      padding: 0.6rem 0.7rem;
+      padding: 0.6rem 0.65rem;
       border: 1px solid var(--border);
       text-align: center;
     }
@@ -88,14 +105,58 @@
     tr.highlight { background: #eef6ff; font-weight: 700; color: var(--primary); }
 
     .audio-box {
-      background: #f8fafc;
-      border: 1px solid #dbeafe;
+      background: #f0f6ff;
+      border: 1px solid #bfdbfe;
       border-radius: 10px;
-      padding: 1.1rem;
+      padding: 1.15rem;
       margin-bottom: 1rem;
     }
-    audio { width: 100%; margin: 0.65rem 0; border-radius: 6px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .play-hero {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+    .btn-play-main {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 3px 8px rgba(200,35,51,0.28);
+      transition: transform 0.15s, background 0.2s;
+    }
+    .btn-play-main:hover { background: #a71d2a; transform: translateY(-1px); }
+    .btn-play-main.playing { background: var(--teal); box-shadow: 0 3px 8px rgba(27,107,90,0.3); }
+
+    .audio-status {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    audio { width: 100%; margin: 0.4rem 0 0.7rem; border-radius: 6px; }
+    .drive-player-wrap {
+      margin-top: 0.65rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+    .drive-player-wrap iframe {
+      width: 100%;
+      height: 76px;
+      border: 0;
+      display: block;
+    }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
     button, .btn-link {
       cursor: pointer;
       border: none;
@@ -209,44 +270,69 @@
   <div class="badge">Principles of Health Education • MPH Epidemiology & Biostatistics</div>
   <h1>Hypertension Prevention and Control among Adults</h1>
   <p>Community Health Assessment, Radio Spot Audio IEC, and Educational Poster</p>
+   <p>By 2019 entry MPH, Epidemiology & Biostatistics Students of Wollo University</p>
 </header>
 
 <div class="container">
   <!-- LEFT COLUMN: ASSESSMENT SUMMARY & AUDIO -->
   <div>
     <section class="card">
-      <h2>1. Health Facility Assessment Summary</h2>
-      <p><strong>Facility Visited:</strong> Kurkur Health Center<br>
-      <strong>Objective:</strong> Identify major community health problems and prioritize one condition for targeted Behavior Change Communication (BCC).</p>
+      <h2>1. Health Facility Assessment & Problem Findings</h2>
+      <p><strong>Facility Visited:</strong> Borumeda General Hospital<br>
+      <strong>Target Population:</strong> Adults attending outpatient services and surrounding community members<br>
+      <strong>Assessment Objective:</strong> Identify priority public health problems, assess underlying behavioral and systemic determinants, and select the highest-priority condition for targeted Behavior Change Communication (BCC).</p>
 
-      <h3>Assessment Methods</h3>
+      <h3>Data Collection & Assessment Methods</h3>
       <ul>
-        <li>Discussions with health professionals and informal interviews with clients attending</li>
-        <li>Review of outpatient department (OPD) clinical records</li>
-        <li>Observation of community health service reports</li>
+        <li><strong>Key Informant Interviews:</strong> Structured discussions with clinicians, nurses, and health extension staff regarding recurring adult non-communicable disease (NCD) presentations.</li>
+        <li><strong>Client Exit Interviews:</strong> Informal interviews with adult OPD attendees to assess awareness, risk perception, screening practices, and treatment adherence barriers.</li>
+        <li><strong>Clinical Record Review:</strong> Retrospective review of outpatient department (OPD) registers and chronic care follow-up logs.</li>
+        <li><strong>Service Report Observation:</strong> Review of facility community health service reports, screening coverage, and outreach education materials.</li>
       </ul>
 
-      <h3>Key Findings & Justification</h3>
-      <p>Among <strong>Hypertension</strong>, <strong>Type 2 Diabetes Mellitus</strong>, and <strong>Poor Sanitation</strong>, Hypertension scored highest (<strong>23/25</strong>) due to high adult prevalence, silent progression, severe complications (stroke, heart disease, kidney failure), and high feasibility of community-level prevention.</p>
+      <h3>Detailed Key Findings</h3>
+      <div class="finding-grid">
+        <div class="finding-item">
+          <strong>Silent Burden & Late Presentation</strong>
+          Hypertension emerged as a leading chronic condition among adults. Most clients reported never checking their blood pressure unless experiencing headaches or dizziness—resulting in delayed diagnosis after complications had already begun.
+        </div>
+        <div class="finding-item">
+          <strong>Low Awareness & Misconceptions</strong>
+          Informal interviews revealed a widespread belief that feeling physically healthy means blood pressure is normal. Several clients discontinued prescribed follow-up visits once symptoms subsided.
+        </div>
+        <div class="finding-item">
+          <strong>Modifiable Behavioral Risk Factors</strong>
+          High dietary salt intake, low regular fruit and vegetable consumption, sedentary routines, overweight, stress, and alcohol/tobacco use were consistently reported as common lifestyle contributors.
+        </div>
+        <div class="finding-item">
+          <strong>IEC & Screening Gaps</strong>
+          While facility staff deliver verbal counseling during consultations, structured Amharic audio-visual IEC materials and proactive routine blood pressure screening reminders were limited.
+        </div>
+      </div>
+
+      <h3>Problem Prioritization Matrix & Justification</h3>
+      <p>Using standard public health prioritization criteria (scored 1–5 per criterion), <strong>Hypertension</strong> ranked highest (<strong>23/25</strong>) compared to Type 2 Diabetes Mellitus (18/25) and Poor Sanitation (17/25). It poses severe cardiovascular risks (stroke, heart disease, kidney failure) yet responds strongly to low-cost, community-level preventive education and routine screening.</p>
 
       <table>
         <thead>
           <tr>
-            <th>Prioritization Criteria</th>
+            <th>Prioritization Criteria (Max 5)</th>
             <th>Hypertension</th>
             <th>Diabetes Mellitus</th>
             <th>Poor Sanitation</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Magnitude</td><td>5</td><td>4</td><td>3</td></tr>
-          <tr><td>Severity</td><td>5</td><td>4</td><td>3</td></tr>
+          <tr><td>Magnitude (Prevalence / Case Load)</td><td>5</td><td>4</td><td>3</td></tr>
+          <tr><td>Severity (Complications / Mortality)</td><td>5</td><td>4</td><td>3</td></tr>
           <tr><td>Feasibility of Intervention</td><td>4</td><td>3</td><td>4</td></tr>
-          <tr><td>Community Concern</td><td>4</td><td>3</td><td>3</td></tr>
-          <tr><td>Government Concern</td><td>5</td><td>4</td><td>4</td></tr>
+          <tr><td>Community Concern & Readiness</td><td>4</td><td>3</td><td>3</td></tr>
+          <tr><td>Government / Policy Priority</td><td>5</td><td>4</td><td>4</td></tr>
           <tr class="highlight"><td>Total Score (Out of 25)</td><td>23</td><td>18</td><td>17</td></tr>
         </tbody>
       </table>
+
+      <p style="font-size:0.9rem; color:var(--muted);"><strong>Communication Objective:</strong> Increase adult awareness of the asymptomatic nature of hypertension, promote routine blood pressure checks at Kurkur Health Center, and encourage daily adoption of salt reduction, physical activity, and healthy diets.</p>
     </section>
 
     <section class="card">
@@ -255,22 +341,36 @@
         <strong>Title:</strong> የደም ግፊትዎን ይወቁ፣ ሕይወትዎን ይጠብቁ! (Know Your Blood Pressure, Protect Your Life!)<br>
         <small style="color:var(--muted);">Duration: ~45–50 seconds • Format: Dramatic Dialogue + Health Educator Wrap-Up</small>
 
-        <audio id="radioAudio" controls preload="metadata">
-    <source src="IEC.m4a" type="audio/mp4">
-  <source src="hypertension-spot.mp3" type="audio/mpeg">
-  Your browser does not support the HTML5 audio element.
-</audio>
-<div style="font-size:0.82rem; color:var(--muted); margin-top:0.35rem;">
-  በ አማርኛ የተዘጋጀውን የድምጽ መልዕክት መስማት ይፈልጋሉ? ቀጥሎ ያለውን "አዳምጥ" የሚለውን ማስፈንጠሪያ ይንኩት። ወይም ድምጹን ለማውረድ Download on Google Drive የሚለውን ይንኩ።
-  <a href="https://drive.google.com/file/d/1qy4X4355gTEB5DS3yYSlwnRIv4QoXraM/view?usp=sharing" target="_blank" rel="noopener"> አዳምጥ / Download on Google Drive ↗</a>
-</div>
+        <div class="play-hero">
+          <button type="button" class="btn-play-main" id="mainPlayBtn" onclick="toggleAudioPlay()">
+            <span id="playIcon">▶</span> <span id="playText">Play Voice Message (አዳምጥ)</span>
+          </button>
+          <span class="audio-status" id="audioStatus">Ready to play</span>
+        </div>
+
+        <audio id="radioAudio" controls preload="auto">
+          <source src="IEC.m4a" type="audio/mp4">
+          <source src="hypertension-spot.mp3" type="audio/mpeg">
+          <source src="https://drive.google.com/uc?export=download&id=1qy4X4355gTEB5DS3yYSlwnRIv4QoXraM" type="audio/mp4">
+          Your browser does not support the HTML5 audio element.
+        </audio>
+
+        <!-- Embedded Google Drive Preview Player for guaranteed one-click online playback -->
+        <div class="drive-player-wrap" title="Online Amharic Voice Player">
+          <iframe src="https://drive.google.com/file/d/1qy4X4355gTEB5DS3yYSlwnRIv4QoXraM/preview" allow="autoplay"></iframe>
+        </div>
+
+        <div style="font-size:0.82rem; color:var(--muted); margin-top:0.5rem;">
+          የድምጽ መልዕክቱን ከላይ በሚታየው ማጫወቻ በቀጥታ መስማት ወይም ማውረድ ይችላሉ፦
+          <a href="https://drive.google.com/file/d/1qy4X4355gTEB5DS3yYSlwnRIv4QoXraM/view?usp=sharing" target="_blank" rel="noopener">Open / Download on Google Drive ↗</a>
+        </div>
 
         <div class="btn-group">
-          <button class="btn-outline active" id="btnAmSpot" onclick="switchTab('amSpot')">አማርኛ Radio Spot</button>
-          <button class="btn-outline" id="btnAmTalk" onclick="switchTab('amTalk')">አማርኛ Health Talk</button>
-          <button class="btn-outline" id="btnEnSpot" onclick="switchTab('enSpot')">English Script</button>
-          <button class="btn-primary" onclick="speakEnglish()">▶ English TTS</button>
-          <button class="btn-outline" onclick="stopSpeech()">⏹ Stop</button>
+          <button type="button" class="btn-outline active" id="btnAmSpot" onclick="switchTab('amSpot')">አማርኛ Radio Spot</button>
+          <button type="button" class="btn-outline" id="btnAmTalk" onclick="switchTab('amTalk')">አማርኛ Health Talk</button>
+          <button type="button" class="btn-outline" id="btnEnSpot" onclick="switchTab('enSpot')">English Script</button>
+          <button type="button" class="btn-primary" onclick="speakEnglish()">▶ Play English Voice (TTS)</button>
+          <button type="button" class="btn-outline" onclick="stopAllAudio()">⏹ Stop All</button>
         </div>
       </div>
 
@@ -347,7 +447,7 @@ This message is brought to you by MPH Students of Epidemiology & Biostatistics.
       <div class="poster-actions">
         <a class="btn-link btn-accent" href="https://drive.google.com/uc?export=download&id=11aKL5Pldnwv5XSneqQFj2SKBGgToOdXf" target="_blank" rel="noopener">⬇ Download Poster</a>
         <a class="btn-link btn-outline" href="https://drive.google.com/file/d/11aKL5Pldnwv5XSneqQFj2SKBGgToOdXf/view?usp=sharing" target="_blank" rel="noopener">🔍 View Full Size</a>
-        <button class="btn-outline" onclick="window.print()">🖨 Print Page</button>
+        <button type="button" class="btn-outline" onclick="window.print()">🖨 Print Page</button>
       </div>
 
       <div class="key-pillars">
@@ -376,7 +476,7 @@ This message is brought to you by MPH Students of Epidemiology & Biostatistics.
         <div class="bp-inputs">
           <input type="number" id="sysInput" placeholder="Systolic (e.g. 120)" min="60" max="260">
           <input type="number" id="diaInput" placeholder="Diastolic (e.g. 80)" min="40" max="160">
-          <button class="btn-primary" onclick="checkBP()">Check Category</button>
+          <button type="button" class="btn-primary" onclick="checkBP()">Check Category</button>
         </div>
         <div id="bpResult" class="bp-result"></div>
       </div>
@@ -389,6 +489,50 @@ This message is brought to you by MPH Students of Epidemiology & Biostatistics.
 </footer>
 
 <script>
+  const audioEl = document.getElementById('radioAudio');
+  const mainPlayBtn = document.getElementById('mainPlayBtn');
+  const playIcon = document.getElementById('playIcon');
+  const playText = document.getElementById('playText');
+  const audioStatus = document.getElementById('audioStatus');
+
+  function updatePlayButton(isPlaying) {
+    if (isPlaying) {
+      mainPlayBtn.classList.add('playing');
+      playIcon.textContent = '⏸';
+      playText.textContent = 'Pause Voice Message (አቁም)';
+      audioStatus.textContent = 'Playing audio...';
+    } else {
+      mainPlayBtn.classList.remove('playing');
+      playIcon.textContent = '▶';
+      playText.textContent = 'Play Voice Message (አዳምጥ)';
+      audioStatus.textContent = 'Paused / Ready';
+    }
+  }
+
+  function toggleAudioPlay() {
+    window.speechSynthesis.cancel();
+    if (audioEl.paused) {
+      const playPromise = audioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          updatePlayButton(true);
+        }).catch(() => {
+          audioStatus.textContent = 'Use the Drive player right below if blocked by browser.';
+        });
+      }
+    } else {
+      audioEl.pause();
+      updatePlayButton(false);
+    }
+  }
+
+  audioEl.addEventListener('play', () => updatePlayButton(true));
+  audioEl.addEventListener('pause', () => updatePlayButton(false));
+  audioEl.addEventListener('ended', () => {
+    updatePlayButton(false);
+    audioStatus.textContent = 'Finished playing';
+  });
+
   function switchTab(tab) {
     document.getElementById('tabAmSpot').style.display = tab === 'amSpot' ? 'block' : 'none';
     document.getElementById('tabAmTalk').style.display = tab === 'amTalk' ? 'block' : 'none';
@@ -400,15 +544,23 @@ This message is brought to you by MPH Students of Epidemiology & Biostatistics.
   }
 
   function speakEnglish() {
+    audioEl.pause();
+    updatePlayButton(false);
     window.speechSynthesis.cancel();
-    const text = "Dear community members! High blood pressure, also known as hypertension, is a silent killer. Many people have it without knowing. Uncontrolled hypertension can lead to stroke, heart disease, and kidney failure. Protect yourself and your family today. Reduce salt intake, eat more fruits and vegetables, exercise regularly, avoid smoking and excessive alcohol consumption, and check your blood pressure at the nearest health facility. Early detection saves lives. Know your blood pressure. Live a healthier and longer life.";
+    const text = "Dear community members! High blood pressure, also known as hypertension, is a silent killer. Many people have it without knowing. Uncontrolled hypertension can lead to stroke, heart disease, and kidney failure. Protect yourself and your family today. Reduce salt intake, eat more fruits and vegetables, exercise regularly, maintain a healthy weight and manage stress, avoid smoking and excessive alcohol consumption, and check your blood pressure at the nearest health facility. Early detection saves lives. Know your blood pressure. Live a healthier and longer life.";
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.rate = 0.95;
+    utterance.onstart = () => { audioStatus.textContent = 'Speaking English script...'; };
+    utterance.onend = () => { audioStatus.textContent = 'Ready to play'; };
     window.speechSynthesis.speak(utterance);
   }
 
-  function stopSpeech() {
+  function stopAllAudio() {
+    audioEl.pause();
+    audioEl.currentTime = 0;
     window.speechSynthesis.cancel();
+    updatePlayButton(false);
+    audioStatus.textContent = 'Stopped';
   }
 
   function checkBP() {
